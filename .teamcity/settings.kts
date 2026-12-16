@@ -63,7 +63,7 @@ object ChocolateyGUI : BuildType({
         script {
             name = "Call Cake"
             scriptContent = """
-                build.official.bat --verbosity=diagnostic --target=CI --testExecutionType=unit --shouldRunOpenCover=false
+                build.official.bat --verbosity=diagnostic --target=CI --testExecutionType=unit
             """.trimIndent()
         }
     }
@@ -129,7 +129,7 @@ object ChocolateyGUISchd : BuildType({
         script {
             name = "Call Cake"
             scriptContent = """
-                build.bat --verbosity=diagnostic --target=CI --testExecutionType=all --shouldRunOpenCover=false --shouldRunAnalyze=false --shouldRunIlMerge=false --shouldObfuscateOutputAssemblies=false --shouldRunChocolatey=false --shouldRunNuGet=false --shouldAuthenticodeSignMsis=false --shouldAuthenticodeSignOutputAssemblies=false --shouldAuthenticodeSignPowerShellScripts=false
+                build.bat --verbosity=diagnostic --target=CI --testExecutionType=all --shouldRunAnalyze=false --shouldRunIlMerge=false --shouldObfuscateOutputAssemblies=false --shouldRunChocolatey=false --shouldRunNuGet=false --shouldAuthenticodeSignMsis=false --shouldAuthenticodeSignOutputAssemblies=false --shouldAuthenticodeSignPowerShellScripts=false
             """.trimIndent()
         }
     }
@@ -211,6 +211,21 @@ object ChocolateyGUIQA : BuildType({
             """.trimIndent()
             triggerBuild = always()
             withPendingChangesOnly = false
+        }
+    }
+
+    dependencies {
+        dependency(AbsoluteId("ChocolateyGUI")) {
+            snapshot {
+                onDependencyFailure = FailureAction.FAIL_TO_START
+                synchronizeRevisions = true
+                reuseBuilds = ReuseBuilds.SUCCESSFUL
+            }
+
+            artifacts {
+                cleanDestination = true
+                artifactRules = "*.opencover.xml=>%system.teamcity.build.checkoutDir%\\SonarQubeCoverage"
+            }
         }
     }
 })

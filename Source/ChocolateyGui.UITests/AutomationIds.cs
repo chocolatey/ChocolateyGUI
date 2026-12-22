@@ -6,6 +6,9 @@ namespace ChocolateyGui.UITests
 {
     internal static class AutomationIds
     {
+        internal const string ADVANCED_CANCEL_BUTTON = "CancelButton";
+        internal const string ADVANCED_INSTALL_BUTTON = "InstallButton";
+        internal const string ADVANCED_VERSION_COMBO_BOX = "AvailableVersionsComboBox";
         internal const string ALL_VERSIONS_CHECK_BOX = "AllVersionsCheckBox";
         internal const string MATCH_CHECK_BOX = "MatchCheckBox";
         internal const string AVAILABLE_VERSION_TEXT = "AvailableVersion";

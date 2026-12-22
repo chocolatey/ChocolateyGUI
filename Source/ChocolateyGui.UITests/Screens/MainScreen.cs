@@ -50,6 +50,33 @@ namespace ChocolateyGui.UITests.Screens
             .As<SettingsScreen>();
         }
 
+        public AdvancedInstallScreen OpenAndGetAdvancedInstallScreen()
+        {
+            var openButtonText = Retry.Find(
+                () => FindFirstDescendant(cf => cf.ByControlType(ControlType.Text).And(cf.ByName("Install Advanced"))),
+                new RetrySettings
+                {
+                    Timeout = TimeSpan.FromSeconds(10),
+                    IgnoreException = true,
+                    ThrowOnTimeout = true,
+                    TimeoutMessage = "Failed to find the Install Advanced button"
+                });
+            openButtonText.Click();
+
+            // The dialog is a child window drawn inside the main window, so search the main window for it.
+            Retry.Find(
+                () => FindFirstDescendant(cf => cf.ByAutomationId(AutomationIds.ADVANCED_INSTALL_BUTTON)),
+                new RetrySettings
+                {
+                    Timeout = TimeSpan.FromSeconds(30),
+                    IgnoreException = true,
+                    ThrowOnTimeout = true,
+                    TimeoutMessage = "Failed to find the Install Advanced dialog"
+                });
+
+            return this.As<AdvancedInstallScreen>();
+        }
+
         public RemoteSourceScreen OpenAndGetRemoteSourceScreen(string sourceName = "chocolatey")
         {
             var sourcesListView = FindFirstDescendant(cf => cf.ByAutomationId(AutomationIds.SOURCES_LIST_VIEW));

@@ -183,7 +183,7 @@
                                           Grid.Column="0"
                                           IsEnabled="{Binding AvailableVersions.IsSuccessfullyCompleted}"
                                           ItemsSource="{Binding AvailableVersions.Result, Mode=OneWay}"
-                                          SelectedItem="{Binding SelectedVersion, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                                          Text="{Binding SelectedVersion, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
                                           IsEditable="True" />
                                 <mah:ProgressRing Grid.Column="0"
                                                   Width="20"

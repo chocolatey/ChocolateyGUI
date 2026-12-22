@@ -926,10 +926,13 @@ namespace ChocolateyGui.Common.Windows.ViewModels.Items
 
                     IsInstalled = true;
 
+                    // The advanced install dialog can choose a version other than the one this row shows.
+                    var installedVersion = string.IsNullOrWhiteSpace(version) ? Version : NuGetVersion.Parse(version);
+
                     // We need to clear out all files, as there may be incorrect information cached for 
                     // all the sources.
                     _chocolateyGuiCacheService.PurgeOutdatedPackages(source: null, includePrerelease: false);
-                    await _eventAggregator.PublishOnUIThreadAsync(new PackageInstalledMessage(Id, Version, ChocolateySource));
+                    await _eventAggregator.PublishOnUIThreadAsync(new PackageInstalledMessage(Id, installedVersion, ChocolateySource));
                 }
             }
             catch (Exception ex)

@@ -75,7 +75,7 @@ namespace ChocolateyGui.Common.Windows.ViewModels
             AvailableChecksumTypes = new List<string> { "md5", "sha1", "sha256", "sha512" };
             InstallCommand = new RelayCommand(
                 o => { Close?.Invoke(this); },
-                o => string.IsNullOrEmpty(SelectedVersion) || SelectedVersion == Resources.AdvancedChocolateyDialog_LatestVersion || NuGetVersion.TryParse(SelectedVersion, out _));
+                o => IsSelectedVersionValid);
             CancelCommand = new RelayCommand(
                 o =>
                 {
@@ -100,9 +100,15 @@ namespace ChocolateyGui.Common.Windows.ViewModels
             set
             {
                 SetPropertyValue(ref _selectedVersion, value);
+                NotifyPropertyChanged(nameof(IsSelectedVersionValid));
                 OnSelectedVersionChanged(value);
             }
         }
+
+        public bool IsSelectedVersionValid =>
+            string.IsNullOrEmpty(SelectedVersion)
+            || SelectedVersion == Resources.AdvancedChocolateyDialog_LatestVersion
+            || NuGetVersion.TryParse(SelectedVersion, out _);
 
         public bool IncludePreRelease
         {

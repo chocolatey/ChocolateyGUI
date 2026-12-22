@@ -61,10 +61,11 @@ namespace ChocolateyGui.UITests
 
         [Test]
         [Order(1)]
-        public void TextThatIsNotAVersionDisablesInstall()
+        public void TextThatIsNotAVersionDisablesInstallAndSaysWhy()
         {
             var advancedInstall = OpenAdvancedInstall();
             Assert.That(advancedInstall.InstallButton.IsEnabled, Is.True, "Install should be enabled when the dialog opens.");
+            Assert.That(advancedInstall.VersionValidationMessage, Is.Null, "No version message should show when the dialog opens.");
 
             advancedInstall.TypeVersion("abc");
             Retry.WhileTrue(() => advancedInstall.InstallButton.IsEnabled, timeout: TimeSpan.FromSeconds(5));
@@ -73,6 +74,13 @@ namespace ChocolateyGui.UITests
                 advancedInstall.InstallButton.IsEnabled,
                 Is.False,
                 "Install stayed enabled, so the typed text did not reach the dialog - issue #953 regression.");
+            Assert.That(advancedInstall.VersionValidationMessage, Is.Not.Null, "Nothing explains why Install is disabled.");
+
+            advancedInstall.TypeVersion(OLDER_VERSION);
+            Retry.WhileFalse(() => advancedInstall.InstallButton.IsEnabled, timeout: TimeSpan.FromSeconds(5));
+
+            Assert.That(advancedInstall.InstallButton.IsEnabled, Is.True, "Install should be enabled once the version is valid.");
+            Assert.That(advancedInstall.VersionValidationMessage, Is.Null, "The version message should go once the version is valid.");
         }
 
         // Runs last, because it leaves the package installed.

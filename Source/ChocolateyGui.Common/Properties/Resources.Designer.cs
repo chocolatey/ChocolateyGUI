@@ -655,6 +655,15 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enter a valid version number, such as 1.2.3..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_Version_Invalid {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_Version_Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to A specific version to install.
         /// </summary>
         public static string AdvancedChocolateyDialog_Version_ToolTip {

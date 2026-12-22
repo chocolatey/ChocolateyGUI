@@ -17,6 +17,9 @@ namespace ChocolateyGui.UITests.Screens
 
         public Button CancelButton => FindFirstDescendant(cf => cf.ByAutomationId(AutomationIds.ADVANCED_CANCEL_BUTTON)).AsButton();
 
+        /// <summary>The message under the version box, or null while it is hidden.</summary>
+        public AutomationElement VersionValidationMessage => FindFirstDescendant(cf => cf.ByAutomationId(AutomationIds.ADVANCED_VERSION_VALIDATION_TEXT));
+
         /// <summary>
         ///     Replaces the text in the version box by typing into it, as a user would, rather than picking an
         ///     item from the list.

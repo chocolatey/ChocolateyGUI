@@ -1199,6 +1199,9 @@ Please contact your System Administrator to enable this operation.</value>
   <data name="AdvancedChocolateyDialog_Version_Header" xml:space="preserve">
     <value>Version</value>
   </data>
+  <data name="AdvancedChocolateyDialog_Version_Invalid" xml:space="preserve">
+    <value>Enter a valid version number, such as 1.2.3.</value>
+  </data>
   <data name="AdvancedChocolateyDialog_Version_ToolTip" xml:space="preserve">
     <value>A specific version to install</value>
   </data>

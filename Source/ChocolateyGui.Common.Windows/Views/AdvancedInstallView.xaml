@@ -179,12 +179,25 @@
                                     <ColumnDefinition />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
                                 <ComboBox x:Name="AvailableVersionsComboBox"
                                           Grid.Column="0"
                                           IsEnabled="{Binding AvailableVersions.IsSuccessfullyCompleted}"
                                           ItemsSource="{Binding AvailableVersions.Result, Mode=OneWay}"
                                           Text="{Binding SelectedVersion, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
                                           IsEditable="True" />
+                                <TextBlock x:Name="VersionValidationMessage"
+                                           Grid.Row="1"
+                                           Grid.Column="0"
+                                           Margin="0 2 0 0"
+                                           MaxWidth="450"
+                                           TextWrapping="Wrap"
+                                           Foreground="{DynamicResource MahApps.Brushes.Validation5}"
+                                           Text="{lang:Localize AdvancedChocolateyDialog_Version_Invalid}"
+                                           Visibility="{Binding IsSelectedVersionValid, Converter={StaticResource BooleanToVisibilityInverted}}" />
                                 <mah:ProgressRing Grid.Column="0"
                                                   Width="20"
                                                   Height="20"

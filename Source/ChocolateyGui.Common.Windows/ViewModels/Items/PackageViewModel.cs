@@ -270,6 +270,12 @@ namespace ChocolateyGui.Common.Windows.ViewModels.Items
             }
         }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether this is one of several rows for the same package, each
+        /// showing its own version (the "all versions" view). Such a row never changes its version.
+        /// </summary>
+        public bool IsVersionRow { get; set; }
+
         public bool IsOutdated
         {
             get
@@ -610,13 +616,18 @@ namespace ChocolateyGui.Common.Windows.ViewModels.Items
                         return;
                     }
 
+                    var upgradedVersion = LatestVersion;
                     IsOutdated = false;
-                    Version = LatestVersion;
+
+                    if (!IsVersionRow)
+                    {
+                        Version = upgradedVersion;
+                    }
 
                     // We need to clear out all files, as there may be incorrect information cached for 
                     // all the sources.
                     _chocolateyGuiCacheService.PurgeOutdatedPackages(source: null, includePrerelease: false);
-                    await _eventAggregator.PublishOnUIThreadAsync(new PackageUpgradedMessage(Id, Version, source: ChocolateySource));
+                    await _eventAggregator.PublishOnUIThreadAsync(new PackageUpgradedMessage(Id, upgradedVersion, source: ChocolateySource));
                 }
             }
             catch (Exception ex)
@@ -773,6 +784,12 @@ namespace ChocolateyGui.Common.Windows.ViewModels.Items
                 return;
             }
 
+            if (IsVersionRow)
+            {
+                SetInstalledVersion(message.Version);
+                return;
+            }
+
             if (IsInstalled)
             {
                 LatestVersion = RemoteVersion;
@@ -801,6 +818,12 @@ namespace ChocolateyGui.Common.Windows.ViewModels.Items
                 return;
             }
 
+            if (IsVersionRow)
+            {
+                SetInstalledVersion(null);
+                return;
+            }
+
             if (LatestVersion != null)
             {
                 Version = RemoteVersion;
@@ -814,6 +837,12 @@ namespace ChocolateyGui.Common.Windows.ViewModels.Items
         {
             if (!string.Equals(message.Id, Id, StringComparison.OrdinalIgnoreCase))
             {
+                return;
+            }
+
+            if (IsVersionRow)
+            {
+                SetInstalledVersion(message.Version);
                 return;
             }
 
@@ -832,7 +861,8 @@ namespace ChocolateyGui.Common.Windows.ViewModels.Items
 
         public void Handle(PackagePinnedMessage message)
         {
-            if (!string.Equals(message.Id, Id, StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(message.Id, Id, StringComparison.OrdinalIgnoreCase)
+                || (IsVersionRow && Version != message.Version))
             {
                 return;
             }
@@ -842,12 +872,21 @@ namespace ChocolateyGui.Common.Windows.ViewModels.Items
 
         public void Handle(PackageUnpinnedMessage message)
         {
-            if (!string.Equals(message.Id, Id, StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(message.Id, Id, StringComparison.OrdinalIgnoreCase)
+                || (IsVersionRow && Version != message.Version))
             {
                 return;
             }
 
             IsPinned = false;
+        }
+
+        private void SetInstalledVersion(NuGetVersion installedVersion)
+        {
+            IsInstalled = installedVersion != null && Version == installedVersion;
+            IsPinned = IsInstalled && IsPinned;
+            IsOutdated = false;
+            LatestVersion = null;
         }
 
         private async Task InstallPackage(string version, AdvancedInstall advancedOptions = null)

@@ -37,6 +37,8 @@ namespace ChocolateyGui.Common.ViewModels.Items
 
         bool IsPinned { get; set; }
 
+        bool IsVersionRow { get; set; }
+
         bool IsPrerelease { get; set; }
 
         string Language { get; set; }

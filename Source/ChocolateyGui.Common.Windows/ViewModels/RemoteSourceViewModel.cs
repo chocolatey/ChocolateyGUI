@@ -364,6 +364,7 @@ namespace ChocolateyGui.Common.Windows.ViewModels
                         var packageViewModel = Mapper.Map<IPackageViewModel>(p);
                         packageViewModel.ChocolateySource = Source;
                         packageViewModel.RemoteVersion = remoteVersion;
+                        packageViewModel.IsVersionRow = IncludeAllVersions;
                         Packages.Add(packageViewModel);
                     });
 
